@@ -5,7 +5,7 @@ import numpy as np
 import base64
 from flask_cors import CORS
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="Frontend", static_folder="static")
 CORS(app)
 
 # Carrega seu modelo treinado

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: site_com_ia_backend
+    env: node
+    rootDir: Backend
+    buildCommand: "npm install"
+    startCommand: "node Server.js"
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false  # adicione isso manualmente no painel do Render
+
+  - type: web
+    name: site_com_ia_flask
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python app.py"
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
